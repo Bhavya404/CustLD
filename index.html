@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='10' height='10' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cline x1='3' y1='8' x2='13' y2='8' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dsa500-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Ayva — DSA 500 Master Roadmap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top-row">
+        <div class="brand">
+          <span class="brand-kicker mono">DSA 500 · STRIVER A2Z · NEETCODE · BLIND 75 · TOP 150</span>
+          <h1 class="brand-title">AYVA</h1>
+        </div>
+
+        <div class="header-actions">
+          <span id="save-indicator" class="save-indicator mono" title="Progress automatically saved to localStorage and IndexedDB">
+            <span class="save-dot" aria-hidden="true"></span>
+            <span id="save-indicator-text">SAVED</span>
+          </span>
+          <button type="button" id="sync-open-btn" class="btn-outline mono" title="Open Backup and Cloud Sync settings">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <path d="M13 8a5 5 0 0 1-8.5 3.5L3 13V9h4l-1.4 1.4A3.5 3.5 0 0 0 11.5 8"></path>
+              <path d="M3 8a5 5 0 0 1 8.5-3.5L13 3v4H9l1.4-1.4A3.5 3.5 0 0 0 4.5 8"></path>
+            </svg>
+            BACKUP / SYNC
+          </button>
+          <button type="button" id="theme-toggle" class="btn-outline mono theme-toggle" aria-label="Toggle color theme">
+            <span class="theme-icon-sun" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+                <circle cx="8" cy="8" r="3"></circle>
+                <line x1="8" y1="1" x2="8" y2="3"></line>
+                <line x1="8" y1="13" x2="8" y2="15"></line>
+                <line x1="1" y1="8" x2="3" y2="8"></line>
+                <line x1="13" y1="8" x2="15" y2="8"></line>
+                <line x1="3.05" y1="3.05" x2="4.46" y2="4.46"></line>
+                <line x1="11.54" y1="11.54" x2="12.95" y2="12.95"></line>
+                <line x1="3.05" y1="12.95" x2="4.46" y2="11.54"></line>
+                <line x1="11.54" y1="4.46" x2="12.95" y2="3.05"></line>
+              </svg>
+            </span>
+            <span class="theme-icon-moon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+                <path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z"></path>
+              </svg>
+            </span>
+            <span id="theme-label">THEME</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-section" aria-label="Overall progress">
+        <div class="progress-meta">
+          <div class="progress-main-stat">
+            <span id="global-solved-count" class="mono stat-big">0 / 500</span>
+            <span class="stat-label">SOLVED</span>
+            <span id="global-pct" class="mono stat-pct">(0.0%)</span>
+          </div>
+
+          <div class="breakdown-counters mono" aria-label="Difficulty and bookmark breakdown">
+            <span class="counter-item sem-easy">EASY <strong id="count-easy">0/0</strong></span>
+            <span class="counter-sep" aria-hidden="true">/</span>
+            <span class="counter-item sem-medium">MEDIUM <strong id="count-medium">0/0</strong></span>
+            <span class="counter-sep" aria-hidden="true">/</span>
+            <span class="counter-item sem-hard">HARD <strong id="count-hard">0/0</strong></span>
+            <span class="counter-sep" aria-hidden="true">/</span>
+            <span class="counter-item sem-star">STARRED <strong id="count-starred">0</strong></span>
+            <span class="counter-sep" aria-hidden="true">/</span>
+            <span class="counter-item sr-summary" title="Spaced repetition confidence counts: Red (2-3d), Yellow (1w), Green (3-4w)">
+              <span class="sem-red">R:<strong id="count-r">0</strong></span>
+              <span class="sem-amber">Y:<strong id="count-y">0</strong></span>
+              <span class="sem-green">G:<strong id="count-g">0</strong></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="global-progress-bar">
+          <div class="progress-fill" id="global-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-bar" aria-label="Search and filters">
+      <div class="controls-row-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75"></circle>
+            <line x1="10.5" y1="10.5" x2="14" y2="14"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input mono"
+            placeholder="SEARCH BY #ID, TITLE, OR SUBTOPIC..."
+            aria-label="Search problems by LeetCode number, title, or subtopic"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" id="random-btn" class="btn-solid mono" title="Pick a random unsolved problem respecting active filters">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <polyline points="11 2 14 2 14 5"></polyline>
+              <line x1="10" y1="6" x2="14" y2="2"></line>
+              <polyline points="11 14 14 14 14 11"></polyline>
+              <line x1="2" y1="2" x2="14" y2="14"></line>
+              <line x1="2" y1="14" x2="6" y2="10"></line>
+            </svg>
+            RANDOM PROBLEM
+          </button>
+          <button type="button" id="toggle-all-btn" class="btn-outline mono" aria-expanded="false">
+            EXPAND ALL
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group" role="group" aria-label="Filter by difficulty">
+          <span class="filter-label mono">DIFFICULTY</span>
+          <div class="segmented" id="difficulty-filters">
+            <button type="button" class="seg-btn active" data-diff="All" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-diff="Easy" aria-pressed="false">Easy</button>
+            <button type="button" class="seg-btn" data-diff="Medium" aria-pressed="false">Medium</button>
+            <button type="button" class="seg-btn" data-diff="Hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by status">
+          <span class="filter-label mono">STATUS</span>
+          <div class="segmented" id="status-filters">
+            <button type="button" class="seg-btn active" data-status="All" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-status="Solved" aria-pressed="false">Solved</button>
+            <button type="button" class="seg-btn" data-status="Unsolved" aria-pressed="false">Unsolved</button>
+            <button type="button" class="seg-btn" data-status="Starred" aria-pressed="false">Starred</button>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by spaced repetition confidence">
+          <span class="filter-label mono">RECALL</span>
+          <div class="segmented" id="confidence-filters">
+            <button type="button" class="seg-btn active" data-conf="All" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-conf="R" aria-pressed="false" title="Red: Review in 2-3 days">[R]</button>
+            <button type="button" class="seg-btn" data-conf="Y" aria-pressed="false" title="Yellow: Review in 1 week">[Y]</button>
+            <button type="button" class="seg-btn" data-conf="G" aria-pressed="false" title="Green: Review in 3-4 weeks">[G]</button>
+          </div>
+        </div>
+
+        <div class="filter-results-meta mono">
+          SHOWING <strong id="visible-count">0</strong> / <strong id="total-count">500</strong>
+          <button type="button" id="reset-filters-btn" class="link-btn mono" hidden>RESET</button>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner mono" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="curriculum-accordion" class="accordion" aria-label="DSA Curriculum Topics">
+      <!-- Topic accordions rendered dynamically by app.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer container mono">
+    <span>ACTIVE RECALL · FEYNMAN INTUITION · SPACED REPETITION [R: 2-3D / Y: 1W / G: 3-4W]</span>
+    <span>LOCALSTORAGE + INDEXEDDB + CLOUD GIST SYNC</span>
+  </footer>
+
+  <!-- Solution & Active Recall Modal -->
+  <dialog id="solution-dialog" class="solution-dialog" closedby="any" aria-labelledby="modal-title">
+    <div class="dialog-frame">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <div class="dialog-meta mono">
+            <span id="modal-id">#001</span>
+            <span>/</span>
+            <span id="modal-concept">CONCEPT</span>
+            <span>/</span>
+            <span id="modal-subtopic">SUBTOPIC</span>
+            <span>/</span>
+            <span id="modal-difficulty" class="diff-badge">EASY</span>
+          </div>
+          <h1 id="modal-title" class="dialog-title">Problem Title</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn-outline mono dialog-close" aria-label="Close solution modal" autofocus>
+            ESC / CLOSE
+          </button>
+        </form>
+      </div>
+
+      <div class="dialog-body">
+        <div class="modal-summary-block">
+          <div class="block-header">
+            <span class="block-label mono">PROBLEM SUMMARY</span>
+            <a id="modal-lc-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline mono btn-sm">
+              OPEN ON LEETCODE
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M6 3H3v10h10v-3"></path>
+                <polyline points="9 2 14 2 14 7"></polyline>
+                <line x1="7" y1="9" x2="14" y2="2"></line>
+              </svg>
+            </a>
+          </div>
+          <p id="modal-description" class="summary-text"></p>
+        </div>
+
+        <div class="recall-toolbar">
+          <div class="recall-controls">
+            <span class="mono recall-hint-label">ACTIVE RECALL GATE: ATTEMPT BEFORE REVEALING</span>
+            <div class="recall-buttons">
+              <button type="button" id="reveal-intuition-btn" class="btn-outline mono btn-sm" aria-expanded="false">
+                REVEAL INTUITION
+              </button>
+              <button type="button" id="reveal-approach-btn" class="btn-outline mono btn-sm" aria-expanded="false">
+                REVEAL APPROACH &amp; COMPLEXITY
+              </button>
+              <button type="button" id="reveal-code-btn" class="btn-outline mono btn-sm" aria-expanded="false">
+                REVEAL CODE
+              </button>
+              <button type="button" id="reveal-all-btn" class="btn-solid mono btn-sm">
+                REVEAL ALL
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-intuition" class="reveal-section" hidden>
+          <div class="block-label mono">01 / FEYNMAN INTUITION</div>
+          <p id="modal-intuition" class="prose-text"></p>
+        </div>
+
+        <div id="section-approach" class="reveal-section" hidden>
+          <div class="block-label mono">02 / BRUTE FORCE VS OPTIMAL APPROACH</div>
+          <p id="modal-approach" class="prose-text"></p>
+          <div class="complexity-grid mono">
+            <div class="complexity-cell">
+              <span class="complexity-key">TIME COMPLEXITY</span>
+              <span id="modal-time" class="complexity-val"></span>
+            </div>
+            <div class="complexity-cell">
+              <span class="complexity-key">SPACE COMPLEXITY</span>
+              <span id="modal-space" class="complexity-val"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-code" class="reveal-section" hidden>
+          <div class="block-header">
+            <span class="block-label mono">03 / OPTIMAL SOLUTION</span>
+            <div class="segmented lang-switcher" id="lang-switcher" role="group" aria-label="Solution language">
+              <button type="button" class="seg-btn" data-lang="cpp" aria-pressed="false">C++</button>
+              <button type="button" class="seg-btn active" data-lang="python" aria-pressed="true">Python</button>
+            </div>
+          </div>
+
+          <div class="code-card" id="code-card">
+            <div class="code-card-header">
+              <div class="code-card-lang">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <polyline points="5 4 1.5 8 5 12"></polyline>
+                  <polyline points="11 4 14.5 8 11 12"></polyline>
+                  <line x1="9" y1="2.5" x2="7" y2="13.5"></line>
+                </svg>
+                <span id="code-lang-label">Python</span>
+              </div>
+              <div class="code-card-actions">
+                <button type="button" id="wrap-toggle-btn" class="code-icon-btn" title="Toggle line wrapping" aria-pressed="false" aria-label="Toggle line wrapping">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <line x1="2" y1="4" x2="10" y2="4"></line>
+                    <path d="M2 8h7a2 2 0 1 1 0 4H7"></path>
+                    <polyline points="8.5 10.5 7 12 8.5 13.5"></polyline>
+                    <line x1="13.5" y1="3" x2="13.5" y2="13"></line>
+                  </svg>
+                </button>
+                <button type="button" id="copy-code-btn" class="code-icon-btn" title="Copy code" aria-label="Copy solution code">
+                  <svg id="copy-icon-default" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <rect x="5" y="5" width="8" height="9" rx="1.5"></rect>
+                    <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11"></path>
+                  </svg>
+                  <svg id="copy-icon-done" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden>
+                    <polyline points="3 8.5 6.5 12 13 4.5"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <pre class="code-pre"><code id="modal-code" class="code-body mono"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <div class="modal-progress-controls">
+          <label class="checkbox-control mono">
+            <input type="checkbox" id="modal-solved-checkbox">
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <span>MARK SOLVED</span>
+          </label>
+          <button type="button" id="modal-star-btn" class="btn-outline mono btn-sm" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <polygon points="8 1.5 10 5.6 14.5 6.2 11.2 9.4 12 13.9 8 11.8 4 13.9 4.8 9.4 1.5 6.2 6 5.6"></polygon>
+            </svg>
+            <span id="modal-star-text">STAR</span>
+          </button>
+        </div>
+
+        <div class="confidence-group mono" role="group" aria-label="Spaced repetition confidence">
+          <span class="conf-prefix">CONFIDENCE:</span>
+          <button type="button" class="conf-btn" data-modal-conf="R" title="Red: Review in 2-3 days">[R] 2-3D</button>
+          <button type="button" class="conf-btn" data-modal-conf="Y" title="Yellow: Review in 1 week">[Y] 1W</button>
+          <button type="button" class="conf-btn" data-modal-conf="G" title="Green: Review in 3-4 weeks">[G] 3-4W</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Permanent Storage, Local Backup & Cloud Sync Modal -->
+  <dialog id="sync-dialog" class="sync-dialog" closedby="any" aria-labelledby="sync-title">
+    <div class="dialog-frame">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <div class="dialog-meta mono">PERMANENT PERSISTENCE &amp; PORTABILITY</div>
+          <h1 id="sync-title" class="dialog-title">Backup &amp; Cloud Sync</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn-outline mono dialog-close" aria-label="Close backup and sync dialog" autofocus>
+            ESC / CLOSE
+          </button>
+        </form>
+      </div>
+
+      <div class="dialog-body sync-body">
+        <div class="sync-card">
+          <div class="block-label mono">01 / LOCAL STORAGE + INDEXEDDB STATUS</div>
+          <p class="sync-desc">
+            Every checkmark, star, confidence tag, theme, and language preference is automatically persisted in both
+            <code>localStorage</code> and <code>IndexedDB</code>.
+          </p>
+          <div id="sync-local-stats" class="sync-stats mono"></div>
+        </div>
+
+        <div class="sync-card">
+          <div class="block-label mono">02 / LOCAL FILE BACKUP (JSON)</div>
+          <p class="sync-desc">
+            Save a permanent JSON backup file on disk or restore from a previous backup.
+          </p>
+          <div class="sync-actions-row">
+            <button type="button" id="export-btn" class="btn-solid mono btn-sm">EXPORT JSON BACKUP</button>
+            <label class="btn-outline mono btn-sm file-label">
+              IMPORT JSON BACKUP
+              <input type="file" id="import-input" accept="application/json,.json" hidden>
+            </label>
+            <button type="button" id="link-file-btn" class="btn-outline mono btn-sm" hidden>
+              LINK AUTO-SAVE FILE
+            </button>
+          </div>
+          <div id="linked-file-status" class="sync-feedback mono" hidden></div>
+        </div>
+
+        <div class="sync-card">
+          <div class="block-label mono">03 / CLOUD SYNC VIA GITHUB GIST (FREE &amp; CROSS-DEVICE)</div>
+          <p class="sync-desc">
+            Store your progress in a private GitHub Gist so clearing browser data or switching devices never loses your work.
+            Create a GitHub Personal Access Token with only the <code>gist</code> scope.
+          </p>
+          <div class="sync-form-grid">
+            <label class="sync-field">
+              <span class="mono field-label">GITHUB TOKEN (STORED LOCALLY ONLY)</span>
+              <input type="password" id="gist-token-input" class="sync-input mono" placeholder="ghp_... or github_pat_..." autocomplete="off">
+            </label>
+            <label class="sync-field">
+              <span class="mono field-label">GIST ID (LEAVE BLANK TO AUTO-CREATE ON FIRST PUSH)</span>
+              <input type="text" id="gist-id-input" class="sync-input mono" placeholder="Auto-generated on Push" autocomplete="off">
+            </label>
+          </div>
+          <div class="sync-actions-row" style="margin-top: 10px;">
+            <button type="button" id="gist-push-btn" class="btn-solid mono btn-sm">PUSH TO GIST</button>
+            <button type="button" id="gist-pull-btn" class="btn-outline mono btn-sm">PULL FROM GIST</button>
+            <label class="checkbox-control mono" style="margin-left: auto;">
+              <input type="checkbox" id="gist-autosync-cb">
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span>AUTO-SYNC ON CHANGE</span>
+            </label>
+          </div>
+          <div id="gist-status-msg" class="sync-feedback mono" hidden></div>
+        </div>
+
+        <div class="sync-card">
+          <div class="block-label mono">04 / IMPORT ALL SOLVED FROM LEETCODE ACCOUNT</div>
+          <p class="sync-desc">
+            LeetCode hides full solved lists on public profiles. To sync all your solved questions (e.g. 193 on BhavyaMakadia):
+            open <code>leetcode.com</code> while logged in, run the copied script in your browser DevTools Console, and paste the output IDs below.
+          </p>
+          <div class="sync-actions-row" style="margin-bottom: 10px;">
+            <button type="button" id="lc-copy-script-btn" class="btn-outline mono btn-sm">COPY LEETCODE CONSOLE SCRIPT</button>
+          </div>
+          <textarea id="lc-ids-input" class="sync-input mono" rows="2" placeholder="Paste solved IDs here, e.g. [1, 27, 88, 104, 128, 169, 215]"></textarea>
+          <div class="sync-actions-row" style="margin-top: 10px;">
+            <button type="button" id="lc-import-ids-btn" class="btn-solid mono btn-sm">MARK MATCHING AS SOLVED</button>
+          </div>
+          <div id="lc-import-status" class="sync-feedback mono" hidden></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Curriculum & Problem Batches -->
+  <script>
+    window.DSA_PROBLEMS = [];
+  </script>
+  <script src="data/topics.js"></script>
+  <script src="data/01-arrays-hashing.js"></script>
+  <script src="data/02-strings.js"></script>
+  <script src="data/03-two-pointers.js"></script>
+  <script src="data/04-sliding-window.js"></script>
+  <script src="data/05-binary-search.js"></script>
+  <script src="data/06-sorting.js"></script>
+  <script src="data/07-linked-lists.js"></script>
+  <script src="data/08-stacks-queues.js"></script>
+  <script src="data/09-recursion-backtracking.js"></script>
+  <script src="data/10-trees-bst.js"></script>
+  <script src="data/11-heaps.js"></script>
+  <script src="data/12-greedy-intervals.js"></script>
+  <script src="data/13-graphs.js"></script>
+  <script src="data/14-advanced-graphs.js"></script>
+  <script src="data/15-dynamic-programming.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
